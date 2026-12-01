@@ -293,6 +293,17 @@ textarea{min-height:96px;resize:vertical}
 
 footer{background:var(--band);color:#9C988C;font-size:14px;border-top:1px solid #2A2A27}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
+
+/* menu unificado de serviços */
+.dd{position:relative;display:flex;align-items:center}
+.dd-top span{font-size:11px;opacity:.7}
+.dd-menu{display:none;position:absolute;top:100%;left:-16px;min-width:300px;background:#1E1E1C;border:1px solid #3A3934;border-top:3px solid var(--yellow);padding:8px;z-index:20;flex-direction:column}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex}
+.dd-menu a{display:flex;align-items:baseline;gap:10px;padding:9px 10px;opacity:1!important;color:#F1EFE8}
+.dd-menu a:hover{background:#2A2A27;color:var(--yellow)}
+.dd-menu .tag{min-width:78px;font-size:11px;color:#9C988C}
+.dd-menu .dd-all{border-top:1px solid #3A3934;margin-top:6px;padding-top:12px;font-family:var(--f-display);font-weight:700;color:var(--yellow)}
+@media (max-width:820px){.links{display:flex!important;gap:14px}.links>a{display:none}.dd-menu{display:none!important}}
 </style>
 
 <style>
@@ -393,7 +404,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <div><b>MECATRI</b><span>ENGENHARIA</span></div>
     </a>
     <nav class="links" aria-label="Seções">
-      <a href="/#servicos">Serviços</a><a href="/linha-de-vida">Linha de vida</a><a href="/eventos">Eventos</a><a href="/responsabilidade-tecnica">RT</a><a href="/#trabalhos">Trabalhos</a><a href="/#sobre">Sobre</a><a href="/#contato">Contato</a>
+      <div class="dd"><a class="dd-top" href="/servicos">Serviços <span aria-hidden="true">▾</span></a><div class="dd-menu"><a href="/laudo-nr-12"><span class="tag">NR-12</span>Adequação NR-12</a><a href="/linha-de-vida"><span class="tag">NR-35</span>Linha de vida</a><a href="/responsabilidade-tecnica"><span class="tag">RT</span>Responsabilidade técnica</a><a href="/laudo-nr-13"><span class="tag">NR-13</span>Laudo NR-13</a><a href="/laudo-caminhoes-fumaca-preta"><span class="tag">VEÍCULOS</span>Caminhões e fumaça preta</a><a href="/projetos-mecanicos"><span class="tag">PROJETOS</span>Projetos mecânicos</a><a href="/eventos"><span class="tag">EVENTOS</span>Eventos esportivos</a><a class="dd-all" href="/servicos">Todos os serviços →</a></div></div><a href="/#trabalhos">Trabalhos</a><a href="/#sobre">Sobre</a><a href="/#contato">Contato</a>
     </nav>
     <a class="btn btn-y" href="https://wa.me/5534920017269?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Mecatri%20Engenharia." target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -401,7 +412,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <main>
   <div class="page-hero">
     <div class="wrap">
-      <p class="crumb"><a href="/">Início</a> / <a href="/#servicos">Serviços</a> / Eventos</p>
+      <p class="crumb"><a href="/">Início</a> / <a href="/servicos">Serviços</a> / Eventos</p>
       <div class="inner">
         <p class="tag">Eventos esportivos · Estruturas provisórias</p>
         <h1>O atleta pode até ir à lona. A estrutura, não.</h1>
@@ -473,7 +484,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <section>
     <div class="wrap">
       <p class="tag">Outros serviços</p>
-      <div class="more"><a href="/laudo-nr-12"><span class="tag">NR-12</span><h3>Adequação NR-12</h3></a><a href="/linha-de-vida"><span class="tag">NR-35</span><h3>Linha de vida</h3></a><a href="/laudo-nr-13"><span class="tag">NR-13</span><h3>Laudo NR-13</h3></a><a href="/responsabilidade-tecnica"><span class="tag">RT</span><h3>Responsabilidade técnica</h3></a><a href="/projetos-mecanicos"><span class="tag">PROJETOS</span><h3>Projetos mecânicos</h3></a></div>
+      <div class="more"><a href="/laudo-nr-12"><span class="tag">NR-12</span><h3>Adequação NR-12</h3></a><a href="/linha-de-vida"><span class="tag">NR-35</span><h3>Linha de vida</h3></a><a href="/responsabilidade-tecnica"><span class="tag">RT</span><h3>Responsabilidade técnica</h3></a><a href="/laudo-nr-13"><span class="tag">NR-13</span><h3>Laudo NR-13</h3></a><a href="/laudo-caminhoes-fumaca-preta"><span class="tag">VEÍCULOS</span><h3>Caminhões e fumaça preta</h3></a><a href="/projetos-mecanicos"><span class="tag">PROJETOS</span><h3>Projetos mecânicos</h3></a><a href="/servicos"><span class="tag">TODOS</span><h3>Ver todos os serviços →</h3></a></div>
     </div>
   </section>
 </main>

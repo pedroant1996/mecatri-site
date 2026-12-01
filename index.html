@@ -233,6 +233,17 @@ textarea{min-height:96px;resize:vertical}
 
 footer{background:var(--band);color:#9C988C;font-size:14px;border-top:1px solid #2A2A27}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
+
+/* menu unificado de serviços */
+.dd{position:relative;display:flex;align-items:center}
+.dd-top span{font-size:11px;opacity:.7}
+.dd-menu{display:none;position:absolute;top:100%;left:-16px;min-width:300px;background:#1E1E1C;border:1px solid #3A3934;border-top:3px solid var(--yellow);padding:8px;z-index:20;flex-direction:column}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:flex}
+.dd-menu a{display:flex;align-items:baseline;gap:10px;padding:9px 10px;opacity:1!important;color:#F1EFE8}
+.dd-menu a:hover{background:#2A2A27;color:var(--yellow)}
+.dd-menu .tag{min-width:78px;font-size:11px;color:#9C988C}
+.dd-menu .dd-all{border-top:1px solid #3A3934;margin-top:6px;padding-top:12px;font-family:var(--f-display);font-weight:700;color:var(--yellow)}
+@media (max-width:820px){.links{display:flex!important;gap:14px}.links>a{display:none}.dd-menu{display:none!important}}
 </style>
 
 <style>
@@ -322,7 +333,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <div><b>MECATRI</b><span>ENGENHARIA</span></div>
     </a>
     <nav class="links" aria-label="Seções">
-      <a href="#servicos">Serviços</a><a href="/linha-de-vida">Linha de vida</a><a href="/eventos">Eventos</a><a href="/responsabilidade-tecnica">RT</a><a href="#trabalhos">Trabalhos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+      <div class="dd"><a class="dd-top" href="/servicos">Serviços <span aria-hidden="true">▾</span></a><div class="dd-menu"><a href="/laudo-nr-12"><span class="tag">NR-12</span>Adequação NR-12</a><a href="/linha-de-vida"><span class="tag">NR-35</span>Linha de vida</a><a href="/responsabilidade-tecnica"><span class="tag">RT</span>Responsabilidade técnica</a><a href="/laudo-nr-13"><span class="tag">NR-13</span>Laudo NR-13</a><a href="/laudo-caminhoes-fumaca-preta"><span class="tag">VEÍCULOS</span>Caminhões e fumaça preta</a><a href="/projetos-mecanicos"><span class="tag">PROJETOS</span>Projetos mecânicos</a><a href="/eventos"><span class="tag">EVENTOS</span>Eventos esportivos</a><a class="dd-all" href="/servicos">Todos os serviços →</a></div></div><a href="#trabalhos">Trabalhos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
     </nav>
     <a class="btn btn-y" href="https://wa.me/5534920017269?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Mecatri%20Engenharia." target="_blank" rel="noopener">WhatsApp</a>
   </div>
@@ -370,14 +381,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       </div>
       <div class="svc">
         <article><span class="code">NR-12</span><h3><a href="/laudo-nr-12">Adequação NR-12: do projeto à execução</a></h3><p>Apreciação de riscos, laudo, projeto das proteções e execução da adequação das máquinas, até o laudo de conformidade.</p><a class="more-link" href="/laudo-nr-12">Saiba mais →</a></article>
-        <article><span class="code">NR-13</span><h3><a href="/laudo-nr-13">Vasos de pressão e compressores</a></h3><p>Inspeção, reconstituição de prontuário, categorização e documentação de vasos e reservatórios.</p><a class="more-link" href="/laudo-nr-13">Saiba mais →</a></article>
+        <article><span class="code">NR-35</span><h3><a href="/linha-de-vida">Linha de vida: do projeto à instalação</a></h3><p>Linhas de vida em cabo de aço e pontos de ancoragem calculados, fornecidos e instalados, com ART e inspeção periódica.</p><a class="more-link" href="/linha-de-vida">Saiba mais →</a></article>
         <article><span class="code">RT</span><h3><a href="/responsabilidade-tecnica">Responsabilidade técnica</a></h3><p>Engenheiro responsável pela sua empresa junto ao CREA, com visitas e acompanhamento contínuo.</p><a class="more-link" href="/responsabilidade-tecnica">Saiba mais →</a></article>
+        <article><span class="code">NR-13</span><h3><a href="/laudo-nr-13">Vasos de pressão e compressores</a></h3><p>Inspeção, reconstituição de prontuário, categorização e documentação de vasos e reservatórios.</p><a class="more-link" href="/laudo-nr-13">Saiba mais →</a></article>
         <article><span class="code">VEÍCULOS</span><h3><a href="/laudo-caminhoes-fumaca-preta">Laudos de caminhões e fumaça preta</a></h3><p>Laudos para caminhões, implementos e equipamentos veiculares, e laudo de fumaça preta para frotas.</p><a class="more-link" href="/laudo-caminhoes-fumaca-preta">Saiba mais →</a></article>
         <article><span class="code">PROJETOS</span><h3><a href="/projetos-mecanicos">Projetos mecânicos</a></h3><p>Estruturas metálicas, plataformas e escadas, pontes rolantes, dispositivos de máquinas e reconstituição de projetos.</p><a class="more-link" href="/projetos-mecanicos">Saiba mais →</a></article>
         <article><span class="code">EVENTOS</span><h3><a href="/eventos">Laudos para eventos esportivos</a></h3><p>Vistoria e laudo com ART de ringues e estruturas provisórias, com a documentação que o Corpo de Bombeiros pede para liberar o evento.</p><a class="more-link" href="/eventos">Saiba mais →</a></article>
-        <article><span class="code">CONSULTORIA</span><h3>Consultoria em segurança do trabalho</h3><p>Consultoria de engenharia, adequação às normas regulamentadoras e acompanhamento de obras e manutenção.</p></article>
+        <article><span class="code">CONSULTORIA</span><h3>Consultoria em segurança do trabalho</h3><p>Consultoria de engenharia, adequação às normas regulamentadoras e acompanhamento de obras e manutenção.</p><a class="more-link" href="https://wa.me/5534920017269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Consultar pelo WhatsApp →</a></article>
+        <article><span class="code">MÁQUINAS</span><h3>Venda e aluguel de máquinas</h3><p>Venda e aluguel de máquinas e equipamentos. Disponibilidade sob consulta.</p><a class="more-link" href="https://wa.me/5534920017269?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Consultar pelo WhatsApp →</a></article>
       </div>
-      <p class="note">Também fazemos venda e aluguel de máquinas. Fale com a gente para saber o que está disponível.</p>
+      <div class="cta" style="margin-top:28px"><a class="btn btn-y" href="/servicos">Ver todos os serviços</a></div>
     </div>
   </section>
 
