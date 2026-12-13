@@ -178,7 +178,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .dd-menu .tag{min-width:78px;font-size:11px;color:#9C988C}
 .dd-menu .dd-all{border-top:1px solid #3A3934;margin-top:6px;padding-top:12px;font-family:var(--f-display);font-weight:700;color:var(--yellow)}
 @media (max-width:820px){.links{display:flex!important;gap:14px}.links>a{display:none}.dd-menu{display:none!important}}
-.btn-cli{border:2px solid currentColor;background:transparent;color:inherit;padding:8px 12px;margin-right:8px;gap:6px}.btn-cli svg{width:16px;height:16px;flex:none}@media (max-width:520px){.btn-cli>span{display:none}.btn-cli{padding:7px;margin-right:0}.btn-cli svg{width:18px;height:18px}header .nav{gap:10px;padding-inline:14px}header .nav .btn-y{padding:8px 10px}}@media (max-width:380px){header .nav{gap:6px;padding-inline:10px}header .nav .btn-y{padding:8px 7px;font-size:13px}}</style>
+.btn-cli{border:2px solid currentColor;background:transparent;color:inherit;padding:8px 12px;margin-right:8px;gap:6px}.btn-cli svg{width:16px;height:16px;flex:none}@media (max-width:520px){.btn-cli{padding:7px 9px;margin-right:0;font-size:13px;white-space:nowrap}.btn-cli svg{display:none}header .nav{gap:8px;padding-inline:12px}.brand span{display:none}.brand b{font-size:17px}.brand svg{width:30px;height:30px}header .nav .btn-y{padding:8px;font-size:0;gap:0}header .nav .btn-y svg{width:20px;height:20px;display:block}.wa-t{display:none}}@media (max-width:360px){.btn-cli{font-size:12px;padding:7px}.brand b{font-size:15px}}.btn-y .wi{display:none}@media (max-width:520px){.btn-y .wi{display:block}}</style>
 
 <style>
 .crumb{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9C988C;padding-block:22px 0}
@@ -293,6 +293,11 @@ main{background:#F6F5F1}
 .kpi b{display:block;font-family:Saira,sans-serif;font-size:44px;color:var(--c);line-height:1}
 .kpi span{color:#3d3d3d;font-size:15px;font-weight:600}
 .regua{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:6px;margin-top:8px}
+.adm{background:#151515;color:#F2B705;padding:10px 14px;margin:0 0 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.adm select{font-size:16px;padding:8px;min-width:200px;max-width:100%}.adm span{font-size:13px;color:#fff}
+.faixa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.faixa div{background:#F2B705;color:#151515;padding:14px 18px}.faixa small{display:block;font-weight:600}.faixa b{font-family:Saira,sans-serif;font-size:26px}.faixa.venc div:last-child{background:#d93025;color:#fff}
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.sim label{font-size:13px;font-weight:600}.sim input{width:100%;padding:10px;font-size:16px;border:1px solid #bbb}
+.plano{border-left:6px solid #F2B705}.plano p{margin:8px 0}
+@media(max-width:520px){.faixa{grid-template-columns:1fr}.faixa b{font-size:22px}table.t th,table.t td{padding:7px 6px}}
 .crit{list-style:none;margin:14px 0 0;padding:0;font-size:14px}.crit li{padding:4px 0}.crit li:before{content:"○ ";color:#8a5300}.crit li.ok:before{content:"✔ ";color:#1e8e3e}
 .nv{padding:14px 10px;background:#e6e4de;color:#151515;font-size:13px;min-height:86px;position:relative}
 .nv b{display:block;font-family:Saira,sans-serif;font-size:15px}
@@ -330,7 +335,7 @@ table.t td{border-bottom:1px solid #e4e2dc;padding:9px;vertical-align:top}
     <nav class="links" aria-label="Seções">
       <div class="dd"><a class="dd-top" href="/servicos">Serviços <span aria-hidden="true">▾</span></a><div class="dd-menu"><a href="/conformidade"><span class="tag">GESTÃO</span>Conformidade técnica</a><a href="/laudo-nr-12"><span class="tag">NR-12</span>Adequação NR-12</a><a href="/linha-de-vida"><span class="tag">NR-35</span>Linha de vida</a><a href="/responsabilidade-tecnica"><span class="tag">RT</span>Responsabilidade técnica</a><a href="/laudo-nr-13"><span class="tag">NR-13</span>Laudo NR-13</a><a href="/laudo-caminhoes-fumaca-preta"><span class="tag">VEÍCULOS</span>Caminhões e fumaça preta</a><a href="/projetos-mecanicos"><span class="tag">PROJETOS</span>Projetos mecânicos</a><a href="/eventos"><span class="tag">EVENTOS</span>Eventos</a><a class="dd-all" href="/servicos">Todos os serviços →</a></div></div><a href="/#trabalhos">Trabalhos</a><a href="/#sobre">Sobre</a><a href="/#contato">Contato</a>
     </nav>
-    <a class="btn btn-cli" id="hcli" href="/cliente" aria-label="Área do Cliente" title="Área do Cliente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span><span class="cl-l">Área do </span>Cliente</span></a><a class="btn btn-y" href="https://wa.me/5534920017269?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Mecatri%20Engenharia." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-cli" id="hcli" href="/cliente" aria-label="Área do Cliente" title="Área do Cliente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span><span class="cl-l">Área do </span>Cliente</span></a><a class="btn btn-y" href="https://wa.me/5534920017269?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Mecatri%20Engenharia." target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="wi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span class="wa-t">WhatsApp</span></a>
   </div>
 </header>
 <main>
@@ -345,8 +350,10 @@ table.t td{border-bottom:1px solid #e4e2dc;padding:9px;vertical-align:top}
   </div>
   <div id="v-load" class="login"><p class="msg">Carregando…</p></div>
   <div id="v-app" hidden>
+    <div class="adm" id="adm" hidden><label>Ver como cliente: <select id="sel"></select></label><span>Modo administrador: você vê exatamente o que o cliente vê.</span></div>
     <div class="topo"><div><p class="tag">Área do Cliente</p><h1 id="nm"></h1><p class="sub" id="mt"></p></div>
       <div><a class="btn btn-y" id="pasta" target="_blank" rel="noopener">Abrir pasta de documentos</a> <a class="btn btn-o" href="#" id="sair">Sair</a></div></div>
+    <div class="faixa" id="fx"><div><small>Plano</small><b id="pl"></b></div><div><small>Acesso válido até</small><b id="va"></b></div></div>
     <div class="kpis">
       <div class="kpi" style="--c:#d93025"><b id="k1">0</b><span>Vencidos</span></div>
       <div class="kpi" style="--c:#c98f00"><b id="k2">0</b><span>Vencem em 60 dias</span></div>
@@ -358,6 +365,10 @@ table.t td{border-bottom:1px solid #e4e2dc;padding:9px;vertical-align:top}
     <div class="box"><h2>Laudos e vencimentos</h2><div style="overflow-x:auto"><table class="t" id="tl"></table></div></div>
     <div class="box"><h2>Roadmap</h2><div style="overflow-x:auto"><table class="t" id="tr"></table></div></div>
     <div class="box"><h2>Linha do tempo da parceria</h2><div class="tl" id="lt"></div></div>
+    <div class="box" id="bpre" hidden><h2>Precificação (só você vê)</h2><div id="pre"></div>
+      <div class="sim"><label>Laudos por ano<input id="s1" type="number" value="6" min="0"></label><label>Valor do laudo avulso (R$)<input id="s2" type="number" value="1500" min="0"></label><label>Alteração pontual (R$)<input id="s3" type="number" value="600" min="0"></label><label>Alterações por ano<input id="s4" type="number" value="4" min="0"></label><label>Mensalidade do plano (R$)<input id="s5" type="number" value="800" min="0"></label></div>
+      <div id="sr" class="sub"></div></div>
+    <div class="box plano" id="mp"><h2>Por que ter um plano mensal de gestão dos laudos?</h2><div id="mpt"></div></div>
   </div>
 </div>
 <script>
@@ -384,6 +395,13 @@ function render(d) {
   $("nm").textContent = d.cliente;
   $("mt").textContent = [d.plano && ("Plano " + d.plano), d.inicio && ("Parceria desde " + d.inicio)].filter(Boolean).join(" · ");
   if (d.pasta) $("pasta").href = d.pasta; else $("pasta").hidden = true;
+  $("pl").textContent = d.plano || "Sem plano contratado";
+  $("va").textContent = d.acessoAte || "—";
+  $("fx").classList.toggle("venc", !!d.acessoAteIso && d.acessoAteIso < new Date().toISOString().slice(0,10));
+  const MP = d.mensagemPlano || "Os laudos perdem a validade quando o equipamento é alterado, quando o prazo vence ou quando a norma muda, e a multa e o risco de acidente chegam antes do aviso. No plano mensal a Mecatri acompanha os vencimentos de cada laudo, avisa com antecedência, revisa os laudos quando algo muda e mantém tudo organizado nesta área. Você tem previsibilidade de custo, nenhum vencimento esquecido e a equipe pronta quando a fiscalização ou a auditoria chegar. Fale com a Mecatri pelo WhatsApp para conhecer o plano.";
+  $("mpt").innerHTML = MP.split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("");
+  if (d.admin) { $("adm").hidden = false; const sl = $("sel"); if (!sl.options.length) { (d.clientes||[]).forEach(c => sl.add(new Option(c, c))); }
+    sl.value = d.cliente; $("bpre").hidden = false; renderPre(d.preco); } else { $("adm").hidden = true; $("bpre").hidden = true; }
   const n = s => d.laudos.filter(l => l.status === s).length;
   $("k1").textContent = n("Vencido"); $("k2").textContent = n("Vence em 60 dias"); $("k3").textContent = n("Em dia"); $("k4").textContent = n("Proposta / a fazer");
   const R = (d.regua && d.regua.length) ? d.regua : NV;
@@ -399,6 +417,17 @@ function render(d) {
     d.roadmap.map(r => `<tr><td>${esc(r.etapa)}</td><td>${esc(r.acao)}</td><td>${esc(r.nivel)}</td><td><span class="st ${cls(String(r.status).replace(" ","_"))}">${esc(r.status)}</span></td><td>${esc(r.previsao)}</td></tr>`).join("");
   $("lt").innerHTML = d.linha.map(x => `<div><small>${esc(x.data)} · ${esc(x.tipo)}</small><br><b>${esc(x.titulo)}</b><br>${esc(x.descricao)}</div>`).join("") || "<p class='sub'>Sem registros ainda.</p>";
 }
+function renderPre(p) {
+  $("pre").innerHTML = p ? "<table class='t'>" + Object.entries(p).map(([k,v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("") + "</table>" : "<p class='sub'>Sem dados na aba Precificação.</p>";
+  calc();
+}
+const R$ = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function calc() {
+  const g = i => Number($(i).value) || 0, av = g("s1")*g("s2") + g("s3")*g("s4"), pl = g("s5")*12, dif = av - pl;
+  $("sr").innerHTML = `Avulso: <b>${R$(av)}/ano</b> · Plano: <b>${R$(pl)}/ano</b> · ${dif >= 0 ? "Cliente economiza" : "Plano fica acima do avulso em"} <b>${R$(Math.abs(dif))}</b> · Diluído: <b>${g("s1") ? R$(pl/g("s1")) : "—"} por laudo</b>`;
+}
+["s1","s2","s3","s4","s5"].forEach(i => $(i).addEventListener("input", calc));
+$("sel").addEventListener("change", async () => { const d = await api({acao:"dados", s:S, cliente:$("sel").value}).catch(() => ({})); if (d.ok) render(d); });
 $("f").addEventListener("submit", async e => { e.preventDefault(); $("lm").textContent = "Enviando…";
   const r = await api({acao:"entrar", email:$("em").value}).catch(() => ({}));
   $("lm").textContent = r.msg || "Não foi possível enviar agora. Tente de novo em instantes."; });
