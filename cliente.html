@@ -297,6 +297,10 @@ main{background:#F6F5F1}
 .faixa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.faixa div{background:#F2B705;color:#151515;padding:14px 18px}.faixa small{display:block;font-weight:600}.faixa b{font-family:Saira,sans-serif;font-size:26px}.faixa.venc div:last-child{background:#d93025;color:#fff}
 .sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.sim label{font-size:13px;font-weight:600}.sim input{width:100%;padding:10px;font-size:16px;border:1px solid #bbb}
 .plano{border-left:6px solid #F2B705}.plano p{margin:8px 0}
+.pq{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.pq li{background:#f6f5f1;padding:12px 14px;font-size:15px}.pq li:before{content:"✔ ";color:#1e8e3e;font-weight:700}
+.pls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.pl{border:2px solid #151515;padding:18px;position:relative}.pl.rec{background:#151515;color:#fff}.pl.rec b,.pl.rec .pv{color:#F2B705}.pl .sl{position:absolute;top:-12px;left:14px;background:#F2B705;color:#151515;font-size:12px;font-weight:700;padding:2px 10px}.pl h3{margin:0;font-family:Saira,sans-serif;font-size:20px}.pl .pv{font-family:Saira,sans-serif;font-size:30px;font-weight:800;margin:6px 0}.pl .pv small{font-size:14px;font-weight:600}.pl ul{margin:8px 0 0;padding-left:18px;font-size:14px}.pl li{padding:2px 0}
+.cmp{margin-top:12px}.cmp .br{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin:6px 0;font-size:14px}.cmp .bb{height:30px;display:flex;align-items:center;padding:0 10px;color:#fff;font-weight:700;white-space:nowrap;min-width:fit-content}.cmp .res{font-family:Saira,sans-serif;font-size:20px;font-weight:800;margin-top:8px}
+@media(max-width:700px){.pls{grid-template-columns:1fr}.cmp .br{grid-template-columns:80px 1fr}}
 @media(max-width:520px){.faixa{grid-template-columns:1fr}.faixa b{font-size:22px}table.t th,table.t td{padding:7px 6px}}
 
 .exp{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}.exp button{font:600 15px "Source Sans 3",sans-serif;padding:12px 16px;border:2px solid #151515;background:#fff;color:#151515;cursor:pointer;min-height:44px}.exp button:hover{background:#F2B705}.exp .ia{background:#151515;color:#F2B705}
@@ -388,7 +392,13 @@ table.t td{border-bottom:1px solid #e4e2dc;padding:9px;vertical-align:top}
     <div class="box" id="bpre" hidden><h2>Precificação (só você vê)</h2><div id="pre"></div>
       <div class="sim"><label>Laudos por ano<input id="s1" type="number" value="6" min="0"></label><label>Valor do laudo avulso (R$)<input id="s2" type="number" value="1500" min="0"></label><label>Alteração pontual (R$)<input id="s3" type="number" value="600" min="0"></label><label>Alterações por ano<input id="s4" type="number" value="4" min="0"></label><label>Mensalidade do plano (R$)<input id="s5" type="number" value="800" min="0"></label></div>
       <div id="sr" class="sub"></div></div>
-    <div class="box plano" id="mp"><h2>Por que ter um plano mensal de gestão dos laudos?</h2><div id="mpt"></div></div>
+    <div class="box plano" id="mp"><h2>Por que ter um plano mensal de gestão dos laudos?</h2><ul class="pq" id="pq"></ul><div id="mpt"></div>
+      <div class="pls" id="pls"></div>
+      <h3 style="margin:22px 0 4px;font-size:17px">Simule o seu ano</h3><p class="sub" style="font-size:14px">Quantos laudos novos e revisões sua empresa precisa por ano?</p>
+      <div class="sim"><label>Laudos novos emitidos no ano<input id="c1" type="number" value="4" min="0"></label><label>Revisões no ano<input id="c2" type="number" value="8" min="0"></label></div>
+      <div class="cmp" id="cmp"></div>
+      <p class="sub" style="font-size:12px;margin-top:10px" id="pln"></p>
+      <a class="btn btn-y" id="pwz" target="_blank" rel="noopener" style="margin-top:12px">Quero o plano de gestão</a></div>
   </div>
 </div>
 <script>
@@ -420,7 +430,8 @@ function render(d) {
   $("va").textContent = d.acessoAte || "—";
   $("fx").classList.toggle("venc", !!d.acessoAteIso && d.acessoAteIso < new Date().toISOString().slice(0,10));
   const MP = d.mensagemPlano || "Os laudos perdem a validade quando o equipamento é alterado, quando o prazo vence ou quando a norma muda, e a multa e o risco de acidente chegam antes do aviso. No plano mensal a Mecatri acompanha os vencimentos de cada laudo, avisa com antecedência, revisa os laudos quando algo muda e mantém tudo organizado nesta área. Você tem previsibilidade de custo, nenhum vencimento esquecido e a equipe pronta quando a fiscalização ou a auditoria chegar. Fale com a Mecatri pelo WhatsApp para conhecer o plano.";
-  $("mpt").innerHTML = MP.split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("");
+  $("mpt").innerHTML = d.mensagemPlano ? MP.split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("") : "";
+  planos(d);
   if (d.admin) { $("adm").hidden = false; const sl = $("sel"); if (!sl.options.length) { (d.clientes||[]).forEach(c => sl.add(new Option(c, c))); }
     sl.value = d.cliente; $("bpre").hidden = false; renderPre(d.preco); } else { $("adm").hidden = true; $("bpre").hidden = true; }
   window.__d = d; vis(d);
@@ -508,6 +519,28 @@ $("f-c").addEventListener("click", () => { const d = window.__d, f = x => x.toIS
   salvar(new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Mecatri Engenharia//Area do Cliente//PT","X-WR-CALNAME:Laudos Mecatri",...ev,"END:VCALENDAR"].join("\r\n")], {type:"text/calendar"}), nomeArq() + "-vencimentos.ics");
   $("fm").textContent = "Arquivo de agenda baixado. Abra-o para importar os vencimentos com os alertas."; });
 $("f-w").addEventListener("click", () => window.open(wa(`Olá, Mecatri! Sou da ${window.__d.cliente}. Tivemos uma mudança/novo equipamento e queremos uma vistoria.`), "_blank", "noopener"));
+// Planos de gestão (valores da proposta PC-070/2026). O backend pode mandar d.planos para sobrescrever.
+const PLANOS = {
+  mensal: 800, laudosAno: 6, revMes: 2, extraLaudo: 950, extraRev: 300, laudoAvulso: 1500, revAvulso: 600,
+  porQueFabricante: ["Laudo sempre igual à máquina vendida: a alteração entra no laudo assim que entra no projeto.", "Custo fixo e previsível, fácil de colocar no custo de cada máquina.", "Segurança resolvida no projeto: avaliar a alteração antes de fabricar custa menos.", "Histórico de revisões que mostra a diligência do fabricante numa fiscalização ou acidente.", "Engenheiro que já conhece o produto revisa mais rápido e com mais precisão.", "Tudo num lugar só: todos os modelos, revisão vigente e pendências nesta área."],
+  porQue: ["Nenhum vencimento esquecido: a Mecatri vigia cada laudo e avisa antes.", "Mudou o equipamento ou o layout? A revisão do laudo já está no plano.", "Custo fixo e previsível, sem orçamento surpresa a cada laudo.", "Histórico de laudos e revisões que mostra a diligência da empresa numa fiscalização ou acidente.", "Engenheiro que já conhece sua operação revisa mais rápido e com mais precisão.", "Tudo num lugar só: laudos, vencimentos, dossiê e pendências nesta área."]
+};
+function planos(d) {
+  const P = Object.assign({}, PLANOS, d.planos || {}), fab = /solomaq/i.test(d.cliente) || /fabricante/i.test(d.plano || "");
+  $("pq").innerHTML = (fab ? P.porQueFabricante : P.porQue).map(t => `<li>${esc(t)}</li>`).join("");
+  $("pls").innerHTML = `<div class="pl rec"><span class="sl">RECOMENDADO</span><h3>Parceria anual</h3><div class="pv">${R$(P.mensal)}<small>/mês</small></div><ul><li>Até ${P.laudosAno} laudos novos emitidos no ano (máx. 2 por mês)</li><li>Até ${P.revMes} revisões por mês, entregues em 5 dias úteis</li><li>2 h/mês de consulta no projeto e prioridade na agenda</li><li>Área do Cliente ativa enquanto o plano durar</li><li>Extras: laudo ${R$(P.extraLaudo)} · revisão ${R$(P.extraRev)}</li></ul></div>
+    <div class="pl"><h3>Avulso</h3><div class="pv">${R$(P.laudoAvulso)}<small>/laudo</small></div><ul><li>Revisão ${R$(P.revAvulso)}</li><li>Laudo em 10 dias úteis, revisão em 7</li><li>Área do Cliente até 6 meses após o vencimento do laudo</li></ul></div>`;
+  $("pln").textContent = "Contrato de 12 meses, reajuste anual pelo IPCA. Taxa da ART por conta do cliente. Laudos não emitidos no ano não passam para o ano seguinte. Revisão: alteração em modelo já laudado que mantém função, energia e estrutura; mudanças maiores contam como laudo novo.";
+  $("pwz").href = wa(`Olá, Mecatri! Sou da ${d.cliente} e quero saber mais sobre o plano de gestão de laudos.`);
+  window.__P = P; simPlano();
+}
+function simPlano() { const P = window.__P; if (!P) return;
+  const l = Math.max(0, Number($("c1").value) || 0), r = Math.max(0, Number($("c2").value) || 0);
+  const av = l * P.laudoAvulso + r * P.revAvulso, pl = P.mensal * 12 + Math.max(0, l - P.laudosAno) * P.extraLaudo + Math.max(0, r - P.revMes * 12) * P.extraRev;
+  const mx = Math.max(av, pl, 1), dif = av - pl;
+  $("cmp").innerHTML = `<div class="br"><span>Avulso</span><div class="bb" style="width:${100*av/mx}%;background:#8a5300">${R$(av)}</div></div><div class="br"><span>Plano</span><div class="bb" style="width:${100*pl/mx}%;background:#1e8e3e">${R$(pl)}</div></div>
+    <div class="res">${dif > 0 ? `Economia de ${R$(dif)} no ano (${Math.round(100*dif/av)}%)` : dif === 0 ? "Mesmo custo, com gestão e prioridade incluídas" : `Com essa demanda o avulso sai ${R$(-dif)} mais barato. O plano passa a compensar quando laudos e revisões somam mais de ${R$(P.mensal*12)} no ano.`}</div>`; }
+["c1","c2"].forEach(i => $(i).addEventListener("input", simPlano));
 const nomeArq = () => "Mecatri-" + String(window.__d.cliente).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"-") + "-" + new Date().toISOString().slice(0,10);
 function carregaXlsx() { return window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const e = document.createElement("script"); e.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.mini.min.js"; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
 $("e-x").addEventListener("click", async () => { const d = window.__d; $("xm").textContent = "Gerando planilha…";
