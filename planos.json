@@ -1,14 +1,28 @@
 {
   "_sobre": "Tabela da Mecatri para o site e a Área do Cliente (versão 13/12/2026, plano único aprovado pelo Pedro). Valores em R$. O nome do plano está em plano.nome (pode mudar; ler sempre daqui).",
   "versao": "2026-12-13-plano-unico-v2",
-  "salario_minimo": { "valor": 1621, "vigencia": "2026", "fonte": "Decreto 12.797/2025", "regra": "usar o salário mínimo vigente na data do orçamento" },
+  "salario_minimo": {
+    "valor": 1621,
+    "vigencia": "2026",
+    "fonte": "Decreto 12.797/2025",
+    "regra": "usar o salário mínimo vigente na data do orçamento"
+  },
   "plano": {
     "id": "plano-mecatri",
-    "nome": "Mecatri Engrenagem",
+    "nome": "Mecatri Elo",
     "chamada": "Para quem tem laudos o ano todo",
     "precos": [
-      { "contrato_meses": 12, "mensalidade": 900, "total_ano": 10800 },
-      { "contrato_meses": 24, "mensalidade": 800, "total_ano": 9600, "destaque": true }
+      {
+        "contrato_meses": 12,
+        "mensalidade": 900,
+        "total_ano": 10800
+      },
+      {
+        "contrato_meses": 24,
+        "mensalidade": 800,
+        "total_ano": 9600,
+        "destaque": true
+      }
     ],
     "incluso": [
       "6 laudos por ano, de qualquer laudo técnico que a Mecatri realiza (até 2 por mês)",
@@ -20,27 +34,64 @@
       "Deslocamento em Uberaba"
     ],
     "extras_cliente_plano": [
-      { "item": "Laudo além da franquia", "valor": 950 },
-      { "item": "Revisão além de 2 no mês", "valor": 300 },
-      { "item": "Ativo acima de 50 no inventário", "valor": 20, "unidade": "por ativo" },
-      { "item": "Caldeira", "valor_salarios_minimos": 1.5, "valor": 2431.5, "obs": "25% de desconto sobre o avulso" },
-      { "item": "Treinamento (turma até 15, 8 h)", "valor": 1000 }
+      {
+        "item": "Laudo além da franquia",
+        "valor": 950
+      },
+      {
+        "item": "Revisão além de 2 no mês",
+        "valor": 300
+      },
+      {
+        "item": "Ativo acima de 50 no inventário",
+        "valor": 20,
+        "unidade": "por ativo"
+      },
+      {
+        "item": "Caldeira",
+        "valor_salarios_minimos": 1.5,
+        "valor": 2431.5,
+        "obs": "25% de desconto sobre o avulso"
+      },
+      {
+        "item": "Treinamento (turma até 15, 8 h)",
+        "valor": 1000
+      }
     ],
     "regras": [
       "Contrato de 12 ou 24 meses, com reajuste anual pelo IPCA",
       "A franquia do ano não passa para o ano seguinte e não é reembolsada; revisões não acumulam de um mês para o outro",
       "Saída antes do fim do contrato: acerto pelo valor avulso do que já foi entregue, menos as mensalidades pagas",
       "Área do Cliente com acesso total enquanto o plano estiver ativo"
-    ]
+    ],
+    "subtitulo": "gestão contínua de laudos e prazos"
   },
   "avulso": {
     "chamada": "Para empresa pequena ou serviço pontual",
     "servicos": [
-      { "item": "Laudo técnico, por equipamento", "valor_salarios_minimos": 1, "valor": 1621 },
-      { "item": "Caldeira", "valor_salarios_minimos": 2, "valor": 3242 },
-      { "item": "Revisão de laudo", "valor": 600 },
-      { "item": "Inventário de ativos", "valor": 30, "unidade": "por ativo" },
-      { "item": "Treinamento (turma até 15, 8 h)", "valor": 1200 }
+      {
+        "item": "Laudo técnico, por equipamento",
+        "valor_salarios_minimos": 1,
+        "valor": 1621
+      },
+      {
+        "item": "Caldeira",
+        "valor_salarios_minimos": 2,
+        "valor": 3242
+      },
+      {
+        "item": "Revisão de laudo",
+        "valor": 600
+      },
+      {
+        "item": "Inventário de ativos",
+        "valor": 30,
+        "unidade": "por ativo"
+      },
+      {
+        "item": "Treinamento (turma até 15, 8 h)",
+        "valor": 1200
+      }
     ],
     "taxa_area_do_cliente": {
       "valor": 150,
@@ -66,11 +117,26 @@
     "Urgência (entrega em menos da metade do prazo): + 30%"
   ],
   "comparativo_ano": [
-    { "perfil": "Indústria: inventário de 50 ativos + 6 laudos + 4 revisões", "avulso": 13776, "plano_12m": 10800, "plano_24m": 9600 },
-    { "perfil": "Fabricante: 6 modelos novos + 12 revisões", "avulso": 17076, "plano_12m": 10800, "plano_24m": 9600 }
+    {
+      "perfil": "Indústria: inventário de 50 ativos + 6 laudos + 4 revisões",
+      "avulso": 13776,
+      "plano_12m": 10800,
+      "plano_24m": 9600
+    },
+    {
+      "perfil": "Fabricante: 6 modelos novos + 12 revisões",
+      "avulso": 17076,
+      "plano_12m": 10800,
+      "plano_24m": 9600
+    }
   ],
   "comparativo_obs": "Avulso inclui a taxa de R$ 150 uma vez no ano. Com menos de 5 laudos por ano e poucas revisões, o avulso compensa mais.",
   "clientes_com_condicao_especial": {
-    "solomaq": { "plano": "mesmo plano (usar plano.nome)", "mensalidade": 800, "contrato_meses": 12, "obs": "condição acordada na PC-070/2026; avulso da proposta: laudo R$ 1.500, revisão R$ 600, sem taxa de Área do Cliente" }
+    "solomaq": {
+      "plano": "mesmo plano (usar plano.nome)",
+      "mensalidade": 800,
+      "contrato_meses": 12,
+      "obs": "condição acordada na PC-070/2026; avulso da proposta: laudo R$ 1.500, revisão R$ 600, sem taxa de Área do Cliente"
+    }
   }
 }
