@@ -293,7 +293,8 @@ main{background:#F6F5F1}
 .kpi b{display:block;font-family:Saira,sans-serif;font-size:44px;color:var(--c);line-height:1}
 .kpi span{color:#3d3d3d;font-size:15px;font-weight:600}
 .regua{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:6px;margin-top:8px}
-.adm{background:#151515;color:#F2B705;padding:10px 14px;margin:0 0 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.adm select{font-size:16px;padding:8px;min-width:200px;max-width:100%}.adm span{font-size:13px;color:#fff}
+.adm{position:sticky;top:66px;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.25);background:#151515;color:#F2B705;padding:10px 14px;margin:0 0 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.adm select{font-size:16px;padding:8px;min-width:200px;max-width:100%}.adm span{font-size:13px;color:#fff}
+@media(min-width:821px){.adm{top:72px}}@media(max-width:700px){.adm{padding:8px 12px;gap:6px}.adm #ads{display:none}.adm b{font-size:12px;width:100%}.adm label{font-size:13px;width:100%}.adm select{width:100%;min-width:0;padding:6px}}
 .faixa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.faixa div{background:#F2B705;color:#151515;padding:14px 18px}.faixa small{display:block;font-weight:600}.faixa b{font-family:Saira,sans-serif;font-size:26px}.faixa.venc div:last-child{background:#d93025;color:#fff}
 .sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.sim label{font-size:13px;font-weight:600}.sim input{width:100%;padding:10px;font-size:16px;border:1px solid #bbb}
 .plano{border-left:6px solid #F2B705}.plano p{margin:8px 0}
@@ -364,7 +365,7 @@ table.t td{border-bottom:1px solid #e4e2dc;padding:9px;vertical-align:top}
   </div>
   <div id="v-load" class="login"><p class="msg">Carregando…</p></div>
   <div id="v-app" hidden>
-    <div class="adm" id="adm" hidden><label>Ver como cliente: <select id="sel"></select></label><span>Modo administrador: você vê exatamente o que o cliente vê.</span></div>
+    <div class="adm" id="adm" hidden><b>PAINEL MECATRI</b><label>Visualizando como: <select id="sel"></select></label><span id="ads">Você vê exatamente o que esta empresa vê. A precificação, no fim, só aparece pra você.</span></div>
     <div class="topo"><div><p class="tag">Área do Cliente</p><h1 id="nm"></h1><p class="sub" id="mt"></p></div>
       <div><a class="btn btn-y" id="pasta" target="_blank" rel="noopener">Abrir pasta de documentos</a> <a class="btn btn-o" href="#" id="sair">Sair</a></div></div>
     <div class="faixa" id="fx"><div><small>Plano</small><b id="pl"></b></div><div><small>Acesso válido até</small><b id="va"></b></div></div>
@@ -376,7 +377,6 @@ table.t td{border-bottom:1px solid #e4e2dc;padding:9px;vertical-align:top}
       <button id="f-w"><b>💬 Pedir nova vistoria</b>Mudou ou comprou equipamento? Fale direto com o engenheiro responsável.</button>
     </div><p class="msg" id="fm"></p></div>
     <div class="box"><h2>Seu plano de gestão em um olhar</h2><div class="viz"><div><svg id="dn" viewBox="0 0 120 120" role="img" aria-label="Situação dos laudos"></svg></div><div><ul class="leg" id="lg"></ul></div></div>
-      <h3 style="margin:22px 0 0;font-size:16px">Linha do tempo dos vencimentos (próximos 12 meses)</h3><div class="tlv" id="tv"></div><div class="tlm" id="tm"></div>
       <div class="ent"><div><b>Vencimentos vigiados</b>Aviso antes de cada laudo vencer</div><div><b>Alterações cobertas</b>Mudou o equipamento? A Mecatri revisa o laudo</div><div><b>Tudo em um só lugar</b>Laudos, ARTs e roadmap exportáveis a qualquer hora</div><div><b>Pronto para auditoria</b>Dados organizados para fiscalização e IA</div></div></div>
     <div class="kpis">
       <div class="kpi" style="--c:#d93025"><b id="k1">0</b><span>Vencidos</span></div>
@@ -433,7 +433,7 @@ function render(d) {
   $("mpt").innerHTML = d.mensagemPlano ? MP.split(/\n+/).map(t => `<p>${esc(t)}</p>`).join("") : "";
   planos(d);
   if (d.admin) { $("adm").hidden = false; const sl = $("sel"); if (!sl.options.length) { (d.clientes||[]).forEach(c => sl.add(new Option(c, c))); }
-    sl.value = d.cliente; $("bpre").hidden = false; renderPre(d.preco); } else { $("adm").hidden = true; $("bpre").hidden = true; }
+    sl.value = d.cliente; $("ads").textContent = `Você vê exatamente o que ${d.cliente} vê${d.acessoAte ? " (acesso do cliente até " + d.acessoAte + ")" : ""}. A precificação só aparece pra você.`; $("bpre").hidden = false; renderPre(d.preco); } else { $("adm").hidden = true; $("bpre").hidden = true; }
   window.__d = d; vis(d);
   const n = s => d.laudos.filter(l => l.status === s).length;
   $("k1").textContent = n("Vencido"); $("k2").textContent = n("Vence em 60 dias"); $("k3").textContent = n("Em dia"); $("k4").textContent = n("Proposta / a fazer");
@@ -460,13 +460,6 @@ function vis(d) {
   const ok = d.laudos.filter(l => l.status === "Em dia").length;
   $("dn").innerHTML = h + `<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="800" font-family="Saira,sans-serif" fill="currentColor">${Math.round(100*ok/tot)}%</text><text x="60" y="74" text-anchor="middle" font-size="9" fill="currentColor">em dia</text>`;
   $("lg").innerHTML = Object.keys(COR).map(k => `<li><i style="background:${COR[k]}"></i>${k}: <b>${d.laudos.filter(l => l.status === k).length}</b></li>`).join("");
-  const t0 = new Date(), t1 = new Date(t0.getFullYear(), t0.getMonth()+12, t0.getDate()), span = t1 - t0;
-  const pos = x => Math.max(0, Math.min(100, 100*(x - t0)/span));
-  let dots = '<div class="hoje" style="left:0"></div>';
-  d.laudos.forEach(l => { const v = pd(l.vence); if (!v) return; const late = v < t0;
-    if (!late && v > t1) return; dots += `<span class="dot" style="left:${late?0:pos(v)}%;background:${COR[l.status]}" title="${esc(l.doc)} · ${esc(l.vence)}"></span><span class="lb" style="left:${late?2:pos(v)}%;bottom:${22 + (dots.length % 3)*14}px">${esc(l.doc)}</span>`; });
-  $("tv").innerHTML = dots;
-  $("tm").innerHTML = [0,3,6,9,12].map(m => `<span>${new Date(t0.getFullYear(), t0.getMonth()+m, 1).toLocaleDateString("pt-BR",{month:"short",year:"2-digit"})}</span>`).join("");
 }
 const WA = "5534920017269";
 const temArq = l => !!(l.id || l.link);
