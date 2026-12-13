@@ -178,7 +178,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .dd-menu .tag{min-width:78px;font-size:11px;color:#9C988C}
 .dd-menu .dd-all{border-top:1px solid #3A3934;margin-top:6px;padding-top:12px;font-family:var(--f-display);font-weight:700;color:var(--yellow)}
 @media (max-width:820px){.links{display:flex!important;gap:14px}.links>a{display:none}.dd-menu{display:none!important}}
-</style>
+.btn-cli{border:2px solid currentColor;background:transparent;color:inherit;padding:8px 12px;margin-right:8px;gap:6px}.btn-cli svg{width:16px;height:16px;flex:none}@media (max-width:520px){.btn-cli>span{display:none}.btn-cli{padding:7px;margin-right:0}.btn-cli svg{width:18px;height:18px}header .nav{gap:10px;padding-inline:14px}header .nav .btn-y{padding:8px 10px}}@media (max-width:380px){header .nav{gap:6px;padding-inline:10px}header .nav .btn-y{padding:8px 7px;font-size:13px}}</style>
 
 <style>
 .crumb{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9C988C;padding-block:22px 0}
@@ -327,9 +327,9 @@ table.t td{border-bottom:1px solid #e4e2dc;padding:9px;vertical-align:top}
       <div><b>MECATRI</b><span>ENGENHARIA</span></div>
     </a>
     <nav class="links" aria-label="Seções">
-      <div class="dd"><a class="dd-top" href="/servicos">Serviços <span aria-hidden="true">▾</span></a><div class="dd-menu"><a href="/conformidade"><span class="tag">GESTÃO</span>Conformidade técnica</a><a href="/laudo-nr-12"><span class="tag">NR-12</span>Adequação NR-12</a><a href="/linha-de-vida"><span class="tag">NR-35</span>Linha de vida</a><a href="/responsabilidade-tecnica"><span class="tag">RT</span>Responsabilidade técnica</a><a href="/laudo-nr-13"><span class="tag">NR-13</span>Laudo NR-13</a><a href="/laudo-caminhoes-fumaca-preta"><span class="tag">VEÍCULOS</span>Caminhões e fumaça preta</a><a href="/projetos-mecanicos"><span class="tag">PROJETOS</span>Projetos mecânicos</a><a href="/eventos"><span class="tag">EVENTOS</span>Eventos</a><a class="dd-all" href="/servicos">Todos os serviços →</a></div></div><a href="/#trabalhos">Trabalhos</a><a href="/#sobre">Sobre</a><a href="/#contato">Contato</a><a href="/cliente">Área do Cliente</a>
+      <div class="dd"><a class="dd-top" href="/servicos">Serviços <span aria-hidden="true">▾</span></a><div class="dd-menu"><a href="/conformidade"><span class="tag">GESTÃO</span>Conformidade técnica</a><a href="/laudo-nr-12"><span class="tag">NR-12</span>Adequação NR-12</a><a href="/linha-de-vida"><span class="tag">NR-35</span>Linha de vida</a><a href="/responsabilidade-tecnica"><span class="tag">RT</span>Responsabilidade técnica</a><a href="/laudo-nr-13"><span class="tag">NR-13</span>Laudo NR-13</a><a href="/laudo-caminhoes-fumaca-preta"><span class="tag">VEÍCULOS</span>Caminhões e fumaça preta</a><a href="/projetos-mecanicos"><span class="tag">PROJETOS</span>Projetos mecânicos</a><a href="/eventos"><span class="tag">EVENTOS</span>Eventos</a><a class="dd-all" href="/servicos">Todos os serviços →</a></div></div><a href="/#trabalhos">Trabalhos</a><a href="/#sobre">Sobre</a><a href="/#contato">Contato</a>
     </nav>
-    <a class="btn btn-y" href="https://wa.me/5534920017269?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Mecatri%20Engenharia." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-cli" id="hcli" href="/cliente" aria-label="Área do Cliente" title="Área do Cliente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span><span class="cl-l">Área do </span>Cliente</span></a><a class="btn btn-y" href="https://wa.me/5534920017269?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Mecatri%20Engenharia." target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </header>
 <main>
@@ -345,7 +345,7 @@ table.t td{border-bottom:1px solid #e4e2dc;padding:9px;vertical-align:top}
   <div id="v-load" class="login"><p class="msg">Carregando…</p></div>
   <div id="v-app" hidden>
     <div class="topo"><div><p class="tag">Área do Cliente</p><h1 id="nm"></h1><p class="sub" id="mt"></p></div>
-      <div><a class="btn btn-y" id="pasta" target="_blank" rel="noopener">Abrir pasta de documentos</a> <a class="btn btn-o" href="#" id="sair" style="color:#151515;border-color:#151515">Sair</a></div></div>
+      <div><a class="btn btn-y" id="pasta" target="_blank" rel="noopener">Abrir pasta de documentos</a> <a class="btn btn-o" href="#" id="sair">Sair</a></div></div>
     <div class="kpis">
       <div class="kpi" style="--c:#d93025"><b id="k1">0</b><span>Vencidos</span></div>
       <div class="kpi" style="--c:#c98f00"><b id="k2">0</b><span>Vencem em 60 dias</span></div>
@@ -367,7 +367,7 @@ const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const cls = s => "s-" + String(s||"").split(" ")[0];
 const api = async q => (await fetch(API + "?" + new URLSearchParams(q))).json();
 let S = null; try { S = localStorage.getItem("mecatri_s"); } catch(e) {}
-const show = v => ["v-login","v-load","v-app"].forEach(x => $(x).hidden = x !== v);
+const show = v => { ["v-login","v-load","v-app"].forEach(x => $(x).hidden = x !== v); };
 async function start() {
   const t = new URLSearchParams(location.search).get("t");
   if (t) { history.replaceState(null, "", "/cliente");
@@ -396,7 +396,8 @@ function render(d) {
 $("f").addEventListener("submit", async e => { e.preventDefault(); $("lm").textContent = "Enviando…";
   const r = await api({acao:"entrar", email:$("em").value}).catch(() => ({}));
   $("lm").textContent = r.msg || "Não foi possível enviar agora. Tente de novo em instantes."; });
-$("sair").addEventListener("click", async e => { e.preventDefault(); api({acao:"sair", s:S}).catch(()=>{}); try { localStorage.removeItem("mecatri_s"); } catch(e) {} S = null; show("v-login"); });
+const sair = async e => { e.preventDefault(); api({acao:"sair", s:S}).catch(()=>{}); try { localStorage.removeItem("mecatri_s"); } catch(e) {} S = null; show("v-login"); };
+$("sair").addEventListener("click", sair);
 start();
 </script>
 </main>
