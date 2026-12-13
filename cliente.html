@@ -395,7 +395,7 @@ table.t td{border-bottom:1px solid #e4e2dc;padding:9px;vertical-align:top}
     <div class="box plano" id="mp"><h2>Por que ter um plano mensal de gestão dos laudos?</h2><ul class="pq" id="pq"></ul><div id="mpt"></div>
       <div class="pls" id="pls"></div>
       <h3 style="margin:22px 0 4px;font-size:17px">Simule o seu ano</h3><p class="sub" style="font-size:14px">Quantos laudos novos e revisões sua empresa precisa por ano?</p>
-      <div class="sim"><label>Laudos novos emitidos no ano<input id="c1" type="number" value="4" min="0"></label><label>Revisões no ano<input id="c2" type="number" value="8" min="0"></label></div>
+      <div class="sim"><label>Laudos no ano<input id="c1" type="number" value="6" min="0"></label><label>Revisões no ano<input id="c2" type="number" value="4" min="0"></label><label>Ativos no inventário<input id="c3" type="number" value="50" min="0"></label><label>Treinamentos NR no ano<input id="c4" type="number" value="0" min="0"></label><label>Tipo de laudo<select id="c5" style="width:100%;padding:10px;font-size:16px;border:1px solid #bbb"><option value="uso">Máquina em uso / NR-13 / tanque</option><option value="novo">Modelo novo (fabricante)</option></select></label></div>
       <div class="cmp" id="cmp"></div>
       <p class="sub" style="font-size:12px;margin-top:10px" id="pln"></p>
       <a class="btn btn-y" id="pwz" target="_blank" rel="noopener" style="margin-top:12px">Quero o plano de gestão</a></div>
@@ -513,27 +513,33 @@ $("f-c").addEventListener("click", () => { const d = window.__d, f = x => x.toIS
   $("fm").textContent = "Arquivo de agenda baixado. Abra-o para importar os vencimentos com os alertas."; });
 $("f-w").addEventListener("click", () => window.open(wa(`Olá, Mecatri! Sou da ${window.__d.cliente}. Tivemos uma mudança/novo equipamento e queremos uma vistoria.`), "_blank", "noopener"));
 // Planos de gestão (valores da proposta PC-070/2026). O backend pode mandar d.planos para sobrescrever.
+// Plano único da Mecatri (planos-gestao-mecatri.json, versão 2026-12-13-plano-unico). O backend pode mandar d.planos para sobrescrever.
 const PLANOS = {
-  mensal: 800, laudosAno: 6, revMes: 2, extraLaudo: 950, extraRev: 300, laudoAvulso: 1500, revAvulso: 600,
+  mensal: 800, laudosAno: 6, laudosMes: 2, revMes: 2, ativos: 50, horas: 2,
+  extraLaudo: 950, extraRev: 300, extraAtivo: 20, extraTrein: 1000,
+  avLaudo: 1200, avModelo: 1500, avRev: 600, avAtivo: 30, avTrein: 1200, taxaArea: 150,
   porQueFabricante: ["Laudo sempre igual à máquina vendida: a alteração entra no laudo assim que entra no projeto.", "Custo fixo e previsível, fácil de colocar no custo de cada máquina.", "Segurança resolvida no projeto: avaliar a alteração antes de fabricar custa menos.", "Histórico de revisões que mostra a diligência do fabricante numa fiscalização ou acidente.", "Engenheiro que já conhece o produto revisa mais rápido e com mais precisão.", "Tudo num lugar só: todos os modelos, revisão vigente e pendências nesta área."],
-  porQue: ["Nenhum vencimento esquecido: a Mecatri vigia cada laudo e avisa antes.", "Mudou o equipamento ou o layout? A revisão do laudo já está no plano.", "Custo fixo e previsível, sem orçamento surpresa a cada laudo.", "Histórico de laudos e revisões que mostra a diligência da empresa numa fiscalização ou acidente.", "Engenheiro que já conhece sua operação revisa mais rápido e com mais precisão.", "Tudo num lugar só: laudos, vencimentos, dossiê e pendências nesta área."]
+  porQue: ["Nenhum vencimento esquecido: a Mecatri vigia cada laudo e avisa antes.", "Inventário dos seus ativos com os laudos de cada um: NR-12, NR-13 e tanques.", "Mudou o equipamento ou o layout? A revisão do laudo já está no plano.", "Custo fixo e previsível, sem orçamento surpresa a cada laudo.", "Histórico de laudos e revisões que mostra a diligência da empresa numa fiscalização ou acidente.", "Tudo num lugar só: laudos, vencimentos, dossiê e pendências nesta área."]
 };
 function planos(d) {
   const P = Object.assign({}, PLANOS, d.planos || {}), fab = /solomaq/i.test(d.cliente) || /fabricante/i.test(d.plano || "");
   $("pq").innerHTML = (fab ? P.porQueFabricante : P.porQue).map(t => `<li>${esc(t)}</li>`).join("");
-  $("pls").innerHTML = `<div class="pl rec"><span class="sl">RECOMENDADO</span><h3>Parceria anual</h3><div class="pv">${R$(P.mensal)}<small>/mês</small></div><ul><li>Até ${P.laudosAno} laudos novos emitidos no ano (máx. 2 por mês)</li><li>Até ${P.revMes} revisões por mês, entregues em 5 dias úteis</li><li>2 h/mês de consulta no projeto e prioridade na agenda</li><li>Área do Cliente ativa enquanto o plano durar</li><li>Extras: laudo ${R$(P.extraLaudo)} · revisão ${R$(P.extraRev)}</li></ul></div>
-    <div class="pl"><h3>Avulso</h3><div class="pv">${R$(P.laudoAvulso)}<small>/laudo</small></div><ul><li>Revisão ${R$(P.revAvulso)}</li><li>Laudo em 10 dias úteis, revisão em 7</li><li>Área do Cliente até 6 meses após o vencimento do laudo</li></ul></div>`;
-  $("pln").textContent = "Contrato de 12 meses, reajuste anual pelo IPCA. Taxa da ART por conta do cliente. Laudos não emitidos no ano não passam para o ano seguinte. Revisão: alteração em modelo já laudado que mantém função, energia e estrutura; mudanças maiores contam como laudo novo.";
-  $("pwz").href = wa(`Olá, Mecatri! Sou da ${d.cliente} e quero saber mais sobre o plano de gestão de laudos.`);
+  $("pls").innerHTML = `<div class="pl rec"><span class="sl">RECOMENDADO</span><h3>Plano Smart</h3><div class="pv">${R$(P.mensal)}<small>/mês</small></div><ul><li>Área do Cliente completa, com prazos e alertas, enquanto o plano durar</li><li>${P.laudosAno} laudos por ano, de qualquer tipo: NR-12 (em uso ou modelo novo), NR-13, NBR 17505</li><li>Até ${P.revMes} revisões por mês, entregues em 5 dias úteis</li><li>Inventário de até ${P.ativos} ativos, atualizado todo ano</li><li>${P.horas} h/mês de consulta técnica</li><li>Extras: laudo ${R$(P.extraLaudo)} · revisão ${R$(P.extraRev)} · ativo ${R$(P.extraAtivo)} · treinamento ${R$(P.extraTrein)}</li></ul></div>
+    <div class="pl"><h3>Avulso</h3><div class="pv">${R$(P.avLaudo)}<small>/laudo</small></div><ul><li>Laudo de modelo novo (fabricante) ${R$(P.avModelo)}</li><li>Revisão ${R$(P.avRev)} · inventário ${R$(P.avAtivo)} por ativo</li><li>Treinamento NR (até 15 pessoas, 8 h) ${R$(P.avTrein)}</li><li>Taxa da Área do Cliente ${R$(P.taxaArea)} por orçamento, com acesso até 6 meses após o vencimento do laudo</li><li>Laudo em 10 dias úteis, revisão em 7</li></ul></div>`;
+  $("pln").textContent = "Contrato de 12 meses, reajuste anual pelo IPCA. Taxa da ART por conta do cliente. Deslocamento incluso em Uberaba. O que não for usado no ano não passa para o seguinte. Revisão: alteração que mantém função, energia e estrutura; mudanças maiores contam como laudo novo.";
+  $("pwz").href = wa(`Olá, Mecatri! Sou da ${d.cliente} e quero saber mais sobre o Plano Smart.`);
+  if (fab) $("c5").value = "novo";
   window.__P = P; simPlano();
 }
 function simPlano() { const P = window.__P; if (!P) return;
-  const l = Math.max(0, Number($("c1").value) || 0), r = Math.max(0, Number($("c2").value) || 0);
-  const av = l * P.laudoAvulso + r * P.revAvulso, pl = P.mensal * 12 + Math.max(0, l - P.laudosAno) * P.extraLaudo + Math.max(0, r - P.revMes * 12) * P.extraRev;
+  const n = i => Math.max(0, Number($(i).value) || 0), l = n("c1"), r = n("c2"), a = n("c3"), t = n("c4"), novo = $("c5").value === "novo";
+  const soma = l * (novo ? P.avModelo : P.avLaudo) + r * P.avRev + a * P.avAtivo + t * P.avTrein;
+  const av = soma ? soma + P.taxaArea : 0;
+  const pl = P.mensal * 12 + Math.max(0, l - P.laudosAno) * P.extraLaudo + Math.max(0, r - P.revMes * 12) * P.extraRev + Math.max(0, a - P.ativos) * P.extraAtivo + t * P.extraTrein;
   const mx = Math.max(av, pl, 1), dif = av - pl;
-  $("cmp").innerHTML = `<div class="br"><span>Avulso</span><div class="bb" style="width:${100*av/mx}%;background:#8a5300">${R$(av)}</div></div><div class="br"><span>Plano</span><div class="bb" style="width:${100*pl/mx}%;background:#1e8e3e">${R$(pl)}</div></div>
-    <div class="res">${dif > 0 ? `Economia de ${R$(dif)} no ano (${Math.round(100*dif/av)}%)` : dif === 0 ? "Mesmo custo, com gestão e prioridade incluídas" : `Com essa demanda o avulso sai ${R$(-dif)} mais barato. O plano passa a compensar quando laudos e revisões somam mais de ${R$(P.mensal*12)} no ano.`}</div>`; }
-["c1","c2"].forEach(i => $(i).addEventListener("input", simPlano));
+  $("cmp").innerHTML = `<div class="br"><span>Avulso</span><div class="bb" style="width:${100*av/mx}%;background:#8a5300">${R$(av)}</div></div><div class="br"><span>Plano Smart</span><div class="bb" style="width:${100*pl/mx}%;background:#1e8e3e">${R$(pl)}</div></div>
+    <div class="res">${dif > 0 ? `Economia de ${R$(dif)} no ano (${Math.round(100*dif/av)}%)` : dif === 0 ? "Mesmo custo, com gestão e prioridade incluídas" : `Com essa demanda o avulso sai ${R$(-dif)} mais barato. O plano passa a compensar quando os serviços somam mais de ${R$(P.mensal*12)} no ano.`}</div>`; }
+["c1","c2","c3","c4","c5"].forEach(i => $(i).addEventListener("input", simPlano));
 const nomeArq = () => "Mecatri-" + String(window.__d.cliente).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w]+/g,"-") + "-" + new Date().toISOString().slice(0,10);
 function carregaXlsx() { return window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const e = document.createElement("script"); e.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.mini.min.js"; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
 $("e-x").addEventListener("click", async () => { const d = window.__d; $("xm").textContent = "Gerando planilha…";
