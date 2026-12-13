@@ -295,6 +295,7 @@ main{background:#F6F5F1}
 .regua{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:6px;margin-top:8px}
 .adm{position:sticky;top:66px;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.25);background:#151515;color:#F2B705;padding:10px 14px;margin:0 0 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.adm select{font-size:16px;padding:8px;min-width:200px;max-width:100%}.adm span{font-size:13px;color:#fff}
 @media(min-width:821px){.adm{top:72px}}@media(max-width:700px){.adm{padding:8px 12px;gap:6px}.adm #ads{display:none}.adm b{font-size:12px;width:100%}.adm label{font-size:13px;width:100%}.adm select{width:100%;min-width:0;padding:6px}}
+.avs{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;background:#d93025;color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:94vw;box-shadow:0 6px 20px rgba(0,0,0,.3);font-weight:600}.avs[hidden]{display:none}.avs button{font:700 15px "Source Sans 3",sans-serif;background:#fff;color:#151515;border:0;padding:10px 14px;cursor:pointer;min-height:40px}
 .faixa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.faixa div{background:#F2B705;color:#151515;padding:14px 18px}.faixa small{display:block;font-weight:600}.faixa b{font-family:Saira,sans-serif;font-size:26px}.faixa.venc div:last-child{background:#d93025;color:#fff}
 .sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.sim label{font-size:13px;font-weight:600}.sim input{width:100%;padding:10px;font-size:16px;border:1px solid #bbb}
 .plano{border-left:6px solid #F2B705}.plano p{margin:8px 0}
@@ -365,6 +366,7 @@ table.t td{border-bottom:1px solid #e4e2dc;padding:9px;vertical-align:top}
   </div>
   <div id="v-load" class="login"><p class="msg">Carregando…</p></div>
   <div id="v-app" hidden>
+    <div class="avs" id="avs" hidden role="alert">Sua sessão vai encerrar em <b id="avt"></b> por falta de uso. <button id="avc">Continuar conectado</button></div>
     <div class="adm" id="adm" hidden><b>PAINEL MECATRI</b><label>Visualizando como: <select id="sel"></select></label><span id="ads">Você vê exatamente o que esta empresa vê. A precificação, no fim, só aparece pra você.</span></div>
     <div class="topo"><div><p class="tag">Área do Cliente</p><h1 id="nm"></h1><p class="sub" id="mt"></p></div>
       <div><a class="btn btn-y" id="pasta" target="_blank" rel="noopener">Abrir pasta de documentos</a> <a class="btn btn-o" href="#" id="sair">Sair</a></div></div>
@@ -414,12 +416,13 @@ async function start() {
   const t = new URLSearchParams(location.search).get("t");
   if (t) { history.replaceState(null, "", "/cliente");
     const r = await api({acao:"validar", t}).catch(() => ({}));
-    if (r.ok) { S = r.s; try { localStorage.setItem("mecatri_s", S); } catch(e) {} }
+    if (r.ok) { S = r.s; try { localStorage.setItem("mecatri_s", S); localStorage.setItem("mecatri_t0", Date.now()); localStorage.setItem("mecatri_la", Date.now()); } catch(e) {} }
     else { show("v-login"); $("lm").textContent = "Este link expirou ou já foi usado. Peça um novo abaixo."; return; } }
   if (!S) return show("v-login");
+  if (expirou()) return encerrar("inatividade", false);
   const d = await api({acao:"dados", s:S}).catch(() => ({}));
   if (!d.ok) { try { localStorage.removeItem("mecatri_s"); } catch(e) {} show("v-login"); if (d.erro === "expirado") $("lm").textContent = "O acesso da sua empresa venceu (6 meses após o último laudo). Fale com a Mecatri pelo WhatsApp para renovar."; return; }
-  render(d); show("v-app");
+  render(d); show("v-app"); vigia();
 }
 function render(d) {
   $("nm").textContent = d.cliente;
@@ -600,8 +603,27 @@ $("sel").addEventListener("change", async () => { const d = await api({acao:"dad
 $("f").addEventListener("submit", async e => { e.preventDefault(); $("lm").textContent = "Enviando…";
   const r = await api({acao:"entrar", email:$("em").value}).catch(() => ({}));
   $("lm").textContent = r.msg || "Não foi possível enviar agora. Tente de novo em instantes."; });
-const sair = async e => { e.preventDefault(); api({acao:"sair", s:S}).catch(()=>{}); try { localStorage.removeItem("mecatri_s"); } catch(e) {} S = null; show("v-login"); };
+// Sessão: sai sozinho após 30 min sem uso (aviso 2 min antes) e no máximo 12 h após o login.
+// Base: OWASP recomenda 15–30 min de inatividade para aplicações de baixo risco; portais e bancos usam 10–30 min.
+const INATIVO = 30 * 60e3, AVISO = 2 * 60e3, MAXIMO = 12 * 3600e3;
+const ls = (k, v) => { try { if (v === undefined) return Number(localStorage.getItem(k)) || 0; localStorage.setItem(k, v); } catch(e) { return 0; } };
+const expirou = () => { const t0 = ls("mecatri_t0"), la = ls("mecatri_la"), n = Date.now(); return !t0 || !la || n - la > INATIVO || n - t0 > MAXIMO; };
+let vig = null, ultimo = 0;
+function atividade() { const n = Date.now(); if (n - ultimo > 15e3) { ultimo = n; ls("mecatri_la", n); } if (!$("avs").hidden) $("avs").hidden = true; }
+function vigia() { if (vig) return; ["click","keydown","scroll","touchstart","mousemove"].forEach(ev => addEventListener(ev, atividade, {passive:true}));
+  vig = setInterval(() => { if (!S) return; const n = Date.now(), la = ls("mecatri_la"), t0 = ls("mecatri_t0");
+    if (expirou()) return encerrar(n - t0 > MAXIMO ? "limite" : "inatividade", true);
+    const falta = Math.min(INATIVO - (n - la), MAXIMO - (n - t0));
+    if (falta <= AVISO) { $("avs").hidden = false; $("avt").textContent = Math.max(0, Math.ceil(falta / 1000)) + " s"; } }, 1000); }
+function encerrar(motivo, recarregar) { api({acao:"sair", s:S}).catch(()=>{}); ["mecatri_s","mecatri_t0","mecatri_la"].forEach(k => { try { localStorage.removeItem(k); } catch(e) {} }); S = null;
+  try { sessionStorage.setItem("mecatri_msg", motivo === "limite" ? "Por segurança, o acesso dura até 12 horas. Peça um novo link para entrar." : "Você saiu automaticamente após 30 minutos sem uso. Peça um novo link para entrar."); } catch(e) {}
+  if (recarregar) location.replace("/cliente?v=" + Date.now()); else { show("v-login"); msgSaida(); } }
+function msgSaida() { try { const m = sessionStorage.getItem("mecatri_msg"); if (m) { $("lm").textContent = m; sessionStorage.removeItem("mecatri_msg"); } } catch(e) {} }
+$("avc").addEventListener("click", () => { ultimo = 0; atividade(); });
+const sair = async e => { e.preventDefault(); api({acao:"sair", s:S}).catch(()=>{}); ["mecatri_s","mecatri_t0","mecatri_la"].forEach(k => { try { localStorage.removeItem(k); } catch(e) {} }); S = null; show("v-login"); };
 $("sair").addEventListener("click", sair);
+if (new URLSearchParams(location.search).get("v")) history.replaceState(null, "", "/cliente");
+msgSaida();
 start();
 </script>
 </main>
