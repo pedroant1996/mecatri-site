@@ -408,7 +408,7 @@ async function start() {
     else { show("v-login"); $("lm").textContent = "Este link expirou ou já foi usado. Peça um novo abaixo."; return; } }
   if (!S) return show("v-login");
   const d = await api({acao:"dados", s:S}).catch(() => ({}));
-  if (!d.ok) { try { localStorage.removeItem("mecatri_s"); } catch(e) {} return show("v-login"); }
+  if (!d.ok) { try { localStorage.removeItem("mecatri_s"); } catch(e) {} show("v-login"); if (d.erro === "expirado") $("lm").textContent = "O acesso da sua empresa venceu (6 meses após o último laudo). Fale com a Mecatri pelo WhatsApp para renovar."; return; }
   render(d); show("v-app");
 }
 function render(d) {
@@ -486,7 +486,7 @@ $("tl").addEventListener("click", async e => { const b = e.target.closest(".dl[d
   const r = l.id ? await buscaArq(l) : null;
   if (r) salvar(b64Blob(r.b64, r.mime), r.nome);
   else if (l.link) window.open(l.link, "_blank", "noopener");
-  else alert("Não foi possível baixar agora. Tente de novo ou fale com a Mecatri.");
+  else alert("Este arquivo ainda não está disponível para download. Fale com a Mecatri que enviamos na hora.");
   b.disabled = false; b.textContent = t; });
 function carregaZip() { return window.JSZip ? Promise.resolve() : new Promise((ok, no) => { const e = document.createElement("script"); e.src = "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
 $("f-z").addEventListener("click", async () => { const d = window.__d, ls = d.laudos.filter(l => l.id && l.status !== "Proposta / a fazer");
