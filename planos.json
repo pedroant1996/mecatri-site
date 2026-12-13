@@ -1,6 +1,6 @@
 {
-  "_sobre": "Tabela da Mecatri para o site e a Área do Cliente (versão 13/12/2026, plano único aprovado pelo Pedro). Valores em R$. O nome do plano está em plano.nome (pode mudar; ler sempre daqui).",
-  "versao": "2026-12-13-plano-unico-v2",
+  "_sobre": "Tabela da Mecatri para o site e a Área do Cliente (versão 13/12/2026, plano único Mecatri Elo aprovado pelo Pedro). Valores em R$.",
+  "versao": "2026-12-13-plano-unico-v3",
   "salario_minimo": {
     "valor": 1621,
     "vigencia": "2026",
@@ -8,7 +8,7 @@
     "regra": "usar o salário mínimo vigente na data do orçamento"
   },
   "plano": {
-    "id": "plano-mecatri",
+    "id": "mecatri-elo",
     "nome": "Mecatri Elo",
     "chamada": "Para quem tem laudos o ano todo",
     "precos": [
@@ -64,7 +64,7 @@
       "Saída antes do fim do contrato: acerto pelo valor avulso do que já foi entregue, menos as mensalidades pagas",
       "Área do Cliente com acesso total enquanto o plano estiver ativo"
     ],
-    "subtitulo": "gestão contínua de laudos e prazos"
+    "subtitulo": "Gestão contínua de laudos e prazos"
   },
   "avulso": {
     "chamada": "Para empresa pequena ou serviço pontual",
@@ -133,7 +133,7 @@
   "comparativo_obs": "Avulso inclui a taxa de R$ 150 uma vez no ano. Com menos de 5 laudos por ano e poucas revisões, o avulso compensa mais.",
   "clientes_com_condicao_especial": {
     "solomaq": {
-      "plano": "mesmo plano (usar plano.nome)",
+      "plano": "Mecatri Elo",
       "mensalidade": 800,
       "contrato_meses": 12,
       "obs": "condição acordada na PC-070/2026; avulso da proposta: laudo R$ 1.500, revisão R$ 600, sem taxa de Área do Cliente"
