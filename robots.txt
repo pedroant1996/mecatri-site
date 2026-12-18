@@ -1,4 +1,24 @@
 User-agent: *
 Allow: /
+Disallow: /cliente
+
+# Crawlers de IA liberados de propósito
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 Sitemap: https://www.mecatriengenharia.com.br/sitemap.xml
